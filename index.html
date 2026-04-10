@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleanor's Website</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* General Layout*/
+        body {
+            font-family: 'Poppins', sans-serif; 
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            display: grid;
+            grid-template-areas: "banner banner banner"
+                                 "nav main sidebar"
+                                 "footer footer footer";
+            grid-template-columns: 220px 1fr 300px; 
+            gap: 20px;
+        }
+
+        /* 1. Banner */
+        header {
+            grid-area: banner;
+            background: linear-gradient(135deg, #d1e3ff 0%, #a6cbfd 100%);
+            border: 2px solid #4a90e2;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            /* Added for the floating background icons */
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1;
+        }
+
+        /* --- CSS ANIMATIONS FOR BANNER --- */
+        .bg-icon {
+            position: absolute;
+            opacity: 0.2; 
+            z-index: -1; 
+            animation: float 6s ease-in-out infinite; 
+        }
+
+        .icon-1 { top: 15%; left: 15%; font-size: 3em; animation-delay: 0s; }
+        .icon-2 { bottom: 20%; right: 10%; font-size: 4em; animation-delay: 2s; }
+        .icon-3 { top: 50%; left: 80%; font-size: 2.5em; animation-delay: 4s; }
+        .icon-4 { bottom: 10%; left: 25%; font-size: 2em; animation-delay: 1s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        /* --------------------------------- */
+
+        header img {
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.8em;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #4a5568;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        /* Interactive Hover Effects for Sections */
+        nav, main, aside {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav:hover, main:hover, aside:hover {
+            transform: translateY(-6px); 
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12); 
+        }
+
+        /* 2. Navigation */
+        nav {
+            grid-area: nav;
+            background-color: #fffde7;
+            border: 2px solid #fbc02d;
+            border-radius: 12px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px; 
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        nav a:hover {
+            color: #e65100;
+            transform: translateX(8px); 
+        }
+
+        nav a i {
+            margin-right: 12px;
+            font-style: normal;
+        }
+
+        /* 3. Main Content */
+        main {
+            grid-area: main;
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center; 
+        }
+
+        main h2 {
+            margin-top: 0;
+            color: #2e7d32;
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+        }
+
+        main p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            max-width: 90%; 
+        }
+
+        /* 4. Complementary/Sidebar */
+        aside {
+            grid-area: sidebar;
+            background-color: #f3e5f5;
+            border: 2px solid #9c27b0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        aside h3 {
+            margin-top: 0;
+            color: #7b1fa2;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        aside h3 i { margin-right: 10px; font-style: normal; }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px; 
+        }
+
+        aside li {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        aside li span.label {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        aside li span.label i {
+            margin-right: 10px;
+            font-style: normal;
+            font-size: 1.2em;
+        }
+
+        aside li span.detail { padding-left: 32px; }
+
+        aside li a {
+            color: #8e24aa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        aside li a:hover { text-decoration: underline; }
+
+        /* 5. Footer */
+        footer {
+            grid-area: footer;
+            background-color: #eceff1;
+            border: 2px solid #607d8b;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            color: #555;
+        }
+
+        footer p { margin: 0 0 5px; }
+        footer a { color: #546e7a; text-decoration: none; font-weight: bold; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header role="banner">
+        <span class="bg-icon icon-1">&#x1F4A4;</span> <span class="bg-icon icon-2">&#x2615;</span>  <span class="bg-icon icon-3">&#x1F4A4;</span> <span class="bg-icon icon-4">&#x2615;</span>  <img src="assets/pic_eln.jpg" alt="Photo of Eleanor" width="200">
+        <h1>Hi! I am Eleanor</h1>
+        <p>"I am aiming to have a happy life with enough sleep."</p>
+    </header>
+
+    <nav role="navigation" aria-label="Main Menu">
+        <ul>
+            <li><a href="#projects"><i>&#x1F5C3;</i> My Projects</a></li>
+            <li><a href="#research"><i>&#x1F50D;</i> Research Area</a></li>
+            <li><a href="#tools"><i>&#x1F6E0;</i> Daily Tools</a></li>
+            <li><a href="#journey"><i>&#x1F680;</i> Learning Journey</a></li>
+        </ul>
+    </nav>
+
+    <main role="main">
+        <article>
+            <h2><i>&#x2615;</i> My Favourite Escape: Exploring Cafés</h2>
+            <p>I absolutely love discovering new cafés and spots that offer a relaxing, casual atmosphere for afternoon tea. It's my go-to way to unwind and disconnect from the busy week.</p>
+            <p>On free weekends, you'll often find me with friends exploring areas outside UTM, like Austin Height or Johor Bahru City Central. Sometimes, even on sembreaks, I'll drive to other states like Melaka for a short trip to experience different vibes and, of course, try new coffee and cakes.</p>
+        </article>
+    </main>
+
+    <aside role="complementary">
+        <h3><i>&#x1F4A4;</i> Eleanor's Sleep Kit</h3>
+        <ul>
+            <li>
+                <span class="label"><i>&#x1F62B;</i> Why sleep feels short:</span>
+                <span class="detail">Get yourself really tired with packed schedules.</span>
+            </li>
+            <li>
+                <span class="label"><i>&#x1F321;</i> Tips for comfort:</span>
+                <span class="detail">Keep the room at exactly 18°C for deep rest.</span>
+            </li>
+            <li>
+                <span class="label"><i>&#x1F3A7;</i> Relaxing playlist:</span>
+                <span class="detail"><a href="https://www.youtube.com/watch?v=4khIPP--FDU" target="_blank">My favorite lo-fi playlist</a></span>
+            </li>
+        </ul>
+    </aside>
+
+    <footer role="contentinfo">
+        <p>&copy; 2026 | MATRIC NO: A24CS0247</p>
+        <p>View my <a href="https://github.com/Leann13t">GitHub Portfolio</a></p>
+    </footer>
+
+</body>
+</html>
